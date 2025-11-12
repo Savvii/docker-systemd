@@ -1,4 +1,4 @@
-# savvii/ubuntu-systemd
+# ghcr.io/savvii/docker-systemd
 
 A Docker image based on `ubuntu` that runs `systemd` with a minimal set of
 services.
@@ -14,10 +14,10 @@ running it in production!**
 
 ## But why?
 
-The short answer: use `savvii/ubuntu-systemd` for running applications that
+The short answer: use `ghcr.io/savvii/docker-systemd` for running applications that
 need to be run in a full Ubuntu system and not on their own as PID 1.
 
-The long answer: `savvii/ubuntu-systemd` might be a better choice than the
+The long answer: `ghcr.io/savvii/docker-systemd` might be a better choice than the
 stock `ubuntu` image if one of the following is true:
 
 - You want to test a provisioning or deployment script that configures and
@@ -61,7 +61,7 @@ On macOS, Docker runs in a Linux VM, so additional flags are needed for cgroup a
 
 Full command:
 ```
-docker run -d --name systemd --cgroupns host --security-opt seccomp=unconfined --tmpfs /run --tmpfs /run/lock -v /sys/fs/cgroup:/sys/fs/cgroup:rw -t savvii/ubuntu-systemd:noble
+docker run -d --name systemd --cgroupns host --security-opt seccomp=unconfined --tmpfs /run --tmpfs /run/lock -v /sys/fs/cgroup:/sys/fs/cgroup:rw -t ghcr.io/savvii/docker-systemd:noble
 ```
 
 #### Linux
@@ -71,7 +71,7 @@ On native Linux, use read-write access to cgroups:
 
 Full command:
 ```
-docker run -d --name systemd --security-opt seccomp=unconfined --tmpfs /run --tmpfs /run/lock -v /sys/fs/cgroup:/sys/fs/cgroup:rw -t savvii/ubuntu-systemd:noble
+docker run -d --name systemd --security-opt seccomp=unconfined --tmpfs /run --tmpfs /run/lock -v /sys/fs/cgroup:/sys/fs/cgroup:rw -t ghcr.io/savvii/docker-systemd:noble
 ```
 
 #### WSL (Windows Subsystem for Linux)

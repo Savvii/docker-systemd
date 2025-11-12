@@ -2,7 +2,7 @@ ARG UBUNTU_VERSION=24.04
 FROM ubuntu:${UBUNTU_VERSION}
 LABEL maintainer="jeroen@savvii.com"
 
-ENV container docker LANG=C.UTF-8
+ENV container=docker LANG=C.UTF-8
 
 # Don't start any optional services except for the few we need.
 RUN  find /etc/systemd/system \
