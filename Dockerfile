@@ -1,5 +1,6 @@
-FROM ubuntu:20.04
-LABEL maintainer="jeroen@magehost.pro"
+ARG UBUNTU_VERSION=24.04
+FROM ubuntu:${UBUNTU_VERSION}
+LABEL maintainer="jeroen@savvii.com"
 
 ENV container docker LANG=C.UTF-8
 
@@ -20,8 +21,6 @@ RUN  apt-get  update  && \
 
 RUN  systemctl  set-default  multi-user.target
 RUN  systemctl  mask  dev-hugepages.mount  sys-fs-fuse-connections.mount
-
-COPY setup /sbin/
 
 STOPSIGNAL SIGRTMIN+3
 
