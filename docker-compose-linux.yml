@@ -1,0 +1,13 @@
+services:
+  systemd:
+    image: ghcr.io/savvii/docker-systemd:noble
+    container_name: systemd
+    security_opt:
+      - seccomp=unconfined
+    tmpfs:
+      - /run
+      - /run/lock
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:ro
+    tty: true
+    # Note: Run setup first with: docker run --rm --privileged -v /:/host ghcr.io/savvii/docker-systemd:noble setup

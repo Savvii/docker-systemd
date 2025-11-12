@@ -1,0 +1,14 @@
+services:
+  systemd:
+    image: ghcr.io/savvii/docker-systemd:noble
+    platform: linux/amd64
+    container_name: systemd
+    security_opt:
+      - seccomp=unconfined
+    tmpfs:
+      - /run
+      - /run/lock
+    volumes:
+      - /sys/fs/cgroup:/sys/fs/cgroup:rw
+    cgroup: host
+    tty: true

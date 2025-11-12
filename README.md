@@ -4,7 +4,7 @@ A Docker image based on `ubuntu` that runs `systemd` with a minimal set of
 services.
 
 **This image is meant for development use only. We strongly recommend against
-running it in production!**
+running it in production! This image is not tested on WSL, please PR if you did!**
 
 ## Supported tags
 
@@ -30,53 +30,23 @@ stock `ubuntu` image if one of the following is true:
 If you just want to run a single, short-lived process in a container, you
 should probably use the stock `ubuntu` image instead.
 
+## Setup (Linux only, skip on Mac)
+
+    docker run --rm --privileged -v /:/host ghcr.io/savvii/docker-systemd:noble setup
+
 ## Running
 
-You need to add a couple of flags to the `docker run` command to make `systemd`
-play nice with Docker.
+Run the container:
 
-We must disable seccomp because `systemd` uses system calls that are not
-allowed by Docker's default seccomp profile:
-
-    --security-opt seccomp=unconfined
-
-Ubuntu's `systemd` expects `/run` and `/run/lock` to be `tmpfs` file systems,
-but it can't mount them itself in an unprivileged container:
-
-    --tmpfs /run
-    --tmpfs /run/lock
-
-Allocating a pseudo-TTY is not strictly necessary, but it gives us pretty
-color-coded logs that we can look at with `docker logs`:
-
-    -t
-
-### Platform-Specific Instructions
-
-#### macOS (with OrbStack, Docker Desktop, etc.)
-On macOS, Docker runs in a Linux VM, so additional flags are needed for cgroup access:
-
-    --cgroupns host
-    -v /sys/fs/cgroup:/sys/fs/cgroup:rw
-
-Full command:
 ```
-docker run -d --name systemd --cgroupns host --security-opt seccomp=unconfined --tmpfs /run --tmpfs /run/lock -v /sys/fs/cgroup:/sys/fs/cgroup:rw -t ghcr.io/savvii/docker-systemd:noble
+docker run -d --name systemd --security-opt seccomp=unconfined --tmpfs /run --tmpfs /run/lock -v /sys/fs/cgroup:/sys/fs/cgroup:ro -t ghcr.io/savvii/docker-systemd:noble
 ```
 
-#### Linux
-On native Linux, use read-write access to cgroups:
+For macOS, use `--cgroupns host` and `:rw`:
 
-    -v /sys/fs/cgroup:/sys/fs/cgroup:rw
-
-Full command:
 ```
-docker run -d --name systemd --security-opt seccomp=unconfined --tmpfs /run --tmpfs /run/lock -v /sys/fs/cgroup:/sys/fs/cgroup:rw -t ghcr.io/savvii/docker-systemd:noble
+docker run -d --name systemd --cgroupns host --security-opt seccomp=unconfined --tmpfs /run --tmpfs /run/lock -v /sys/fs/cgroup:/sys/fs/cgroup:rw --platform linux/amd64 -t ghcr.io/savvii/docker-systemd:noble
 ```
-
-#### WSL (Windows Subsystem for Linux)
-WSL behaves like Linux, so use the Linux instructions above.
-
 ## Testing
 
 This image is useless as it's only meant to serve as a base for your own
